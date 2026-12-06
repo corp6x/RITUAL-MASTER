@@ -1,0 +1,2680 @@
+{
+  "openapi": "3.1.1",
+  "info": {
+    "title": "Poe2scout.Api | v1",
+    "version": "1.0.0"
+  },
+  "servers": [
+    {
+      "url": "https://api.poe2scout.com/"
+    }
+  ],
+  "paths": {
+    "/health/ready": {
+      "get": {
+        "tags": [
+          "ReadyHandler"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
+    "/health/live": {
+      "get": {
+        "tags": [
+          "Poe2scout.Api"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
+    "/{realm}/Leagues/{leagueName}/Currencies/ByCategory": {
+      "get": {
+        "tags": [
+          "Currencies"
+        ],
+        "parameters": [
+          {
+            "name": "realm",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "leagueName",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "category",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "page",
+            "in": "query",
+            "schema": {
+              "pattern": "^-?(?:0|[1-9]\\d*)$",
+              "type": [
+                "integer",
+                "string"
+              ],
+              "format": "int32",
+              "default": 1
+            }
+          },
+          {
+            "name": "perPage",
+            "in": "query",
+            "schema": {
+              "pattern": "^-?(?:0|[1-9]\\d*)$",
+              "type": [
+                "integer",
+                "string"
+              ],
+              "format": "int32",
+              "default": 25
+            }
+          },
+          {
+            "name": "dataPoints",
+            "in": "query",
+            "schema": {
+              "pattern": "^-?(?:0|[1-9]\\d*)$",
+              "type": [
+                "integer",
+                "string"
+              ],
+              "format": "int32",
+              "default": 7
+            }
+          },
+          {
+            "name": "frequencyHours",
+            "in": "query",
+            "schema": {
+              "pattern": "^-?(?:0|[1-9]\\d*)$",
+              "type": [
+                "integer",
+                "string"
+              ],
+              "format": "int32",
+              "default": 24
+            }
+          },
+          {
+            "name": "referenceCurrency",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "search",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Currencies.GetByCategoryResponse"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/{realm}/Leagues/{leagueName}/Currencies/{apiId}": {
+      "get": {
+        "tags": [
+          "Currencies"
+        ],
+        "parameters": [
+          {
+            "name": "realm",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "leagueName",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "apiId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Currencies.GetResponse"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/{realm}/Leagues/{leagueName}/Currencies/Pairs/{currencyOneItemId}/{currencyTwoItemId}/History": {
+      "get": {
+        "tags": [
+          "Currencies"
+        ],
+        "parameters": [
+          {
+            "name": "realm",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "leagueName",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "currencyOneItemId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "pattern": "^-?(?:0|[1-9]\\d*)$",
+              "type": "integer",
+              "format": "int32"
+            }
+          },
+          {
+            "name": "currencyTwoItemId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "pattern": "^-?(?:0|[1-9]\\d*)$",
+              "type": "integer",
+              "format": "int32"
+            }
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "pattern": "^-?(?:0|[1-9]\\d*)$",
+              "type": [
+                "integer",
+                "string"
+              ],
+              "format": "int32"
+            }
+          },
+          {
+            "name": "endEpoch",
+            "in": "query",
+            "schema": {
+              "pattern": "^-?(?:0|[1-9]\\d*)$",
+              "type": [
+                "integer",
+                "string"
+              ],
+              "format": "int32"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Currencies.GetPairHistoryResponse"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/{realm}/Leagues/{leagueName}/Items/{itemId}": {
+      "get": {
+        "tags": [
+          "Items"
+        ],
+        "parameters": [
+          {
+            "name": "realm",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "leagueName",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "itemId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "pattern": "^-?(?:0|[1-9]\\d*)$",
+              "type": "integer",
+              "format": "int32"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Items.GetItemResponse"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/{realm}/Leagues/{leagueName}/Items/Categories": {
+      "get": {
+        "tags": [
+          "Items"
+        ],
+        "parameters": [
+          {
+            "name": "realm",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "leagueName",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Items.GetCategoriesResponse"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/{realm}/Leagues/{leagueName}/Items/{itemId}/DailyStatsHistory": {
+      "get": {
+        "tags": [
+          "Items"
+        ],
+        "parameters": [
+          {
+            "name": "realm",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "leagueName",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "itemId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "pattern": "^-?(?:0|[1-9]\\d*)$",
+              "type": "integer",
+              "format": "int32"
+            }
+          },
+          {
+            "name": "dayCount",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "maximum": 2147483647,
+              "minimum": 1,
+              "pattern": "^-?(?:0|[1-9]\\d*)$",
+              "type": [
+                "integer",
+                "string"
+              ],
+              "format": "int32"
+            }
+          },
+          {
+            "name": "endDate",
+            "in": "query",
+            "schema": {
+              "format": "date-time"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Items.GetDailyStatsHistoryResponse"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/{realm}/Leagues/{leagueName}/Items": {
+      "get": {
+        "tags": [
+          "Items"
+        ],
+        "parameters": [
+          {
+            "name": "realm",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "leagueName",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/Items.GetItemResponse"
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/{realm}/Leagues/{leagueName}/Items/PriceHistory": {
+      "get": {
+        "tags": [
+          "Items"
+        ],
+        "parameters": [
+          {
+            "name": "realm",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "leagueName",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
+    "/{realm}/Leagues/{leagueName}/Items/{itemId}/History": {
+      "get": {
+        "tags": [
+          "Items"
+        ],
+        "parameters": [
+          {
+            "name": "realm",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "leagueName",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "itemId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "pattern": "^-?(?:0|[1-9]\\d*)$",
+              "type": "integer",
+              "format": "int32"
+            }
+          },
+          {
+            "name": "logCount",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "pattern": "^-?(?:0|[1-9]\\d*)$",
+              "type": [
+                "integer",
+                "string"
+              ],
+              "format": "int32"
+            }
+          },
+          {
+            "name": "endTime",
+            "in": "query",
+            "schema": {
+              "format": "date-time"
+            }
+          },
+          {
+            "name": "referenceCurrency",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
+    "/{realm}/Leagues/{leagueName}/ExchangeSnapshot": {
+      "get": {
+        "tags": [
+          "Leagues"
+        ],
+        "parameters": [
+          {
+            "name": "realm",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "leagueName",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Leagues.GetExchangeSnapshotResponse"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/{realm}/Leagues": {
+      "get": {
+        "tags": [
+          "Leagues"
+        ],
+        "parameters": [
+          {
+            "name": "realm",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/Leagues.GetResponse"
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/{realm}/Leagues/{leagueName}/ReferenceCurrencies": {
+      "get": {
+        "tags": [
+          "Leagues"
+        ],
+        "parameters": [
+          {
+            "name": "realm",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "leagueName",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/Leagues.ReferenceCurrency"
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/{realm}/Leagues/{leagueName}/SnapshotHistory": {
+      "get": {
+        "tags": [
+          "Leagues"
+        ],
+        "parameters": [
+          {
+            "name": "realm",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "leagueName",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "pattern": "^-?(?:0|[1-9]\\d*)$",
+              "type": [
+                "integer",
+                "string"
+              ],
+              "format": "int32"
+            }
+          },
+          {
+            "name": "endEpoch",
+            "in": "query",
+            "schema": {
+              "pattern": "^-?(?:0|[1-9]\\d*)$",
+              "type": [
+                "integer",
+                "string"
+              ],
+              "format": "int32"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Leagues.GetSnapshotHistoryResponse"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/{realm}/Leagues/{leagueName}/SnapshotPairs": {
+      "get": {
+        "tags": [
+          "Leagues"
+        ],
+        "parameters": [
+          {
+            "name": "realm",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "leagueName",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/Leagues.GetSnapshotPairsResponse"
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/Realms/{realm}/Filters": {
+      "get": {
+        "tags": [
+          "Realms"
+        ],
+        "parameters": [
+          {
+            "name": "realm",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Realms.GetFiltersResponse"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/Realms": {
+      "get": {
+        "tags": [
+          "Realms"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/Realms.GetResponse"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/Realms/{realm}/LandingSplashInfo": {
+      "get": {
+        "tags": [
+          "Realms"
+        ],
+        "parameters": [
+          {
+            "name": "realm",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Realms.GetLandingSplashInfoResponse"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/{realm}/Leagues/{leagueName}/Uniques/ByCategory": {
+      "get": {
+        "tags": [
+          "Uniques"
+        ],
+        "parameters": [
+          {
+            "name": "realm",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "leagueName",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "category",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "page",
+            "in": "query",
+            "schema": {
+              "pattern": "^-?(?:0|[1-9]\\d*)$",
+              "type": [
+                "integer",
+                "string"
+              ],
+              "format": "int32",
+              "default": 1
+            }
+          },
+          {
+            "name": "perPage",
+            "in": "query",
+            "schema": {
+              "pattern": "^-?(?:0|[1-9]\\d*)$",
+              "type": [
+                "integer",
+                "string"
+              ],
+              "format": "int32",
+              "default": 25
+            }
+          },
+          {
+            "name": "dataPoints",
+            "in": "query",
+            "schema": {
+              "pattern": "^-?(?:0|[1-9]\\d*)$",
+              "type": [
+                "integer",
+                "string"
+              ],
+              "format": "int32",
+              "default": 7
+            }
+          },
+          {
+            "name": "frequencyHours",
+            "in": "query",
+            "schema": {
+              "pattern": "^-?(?:0|[1-9]\\d*)$",
+              "type": [
+                "integer",
+                "string"
+              ],
+              "format": "int32",
+              "default": 24
+            }
+          },
+          {
+            "name": "referenceCurrency",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "search",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Uniques.GetByCategoryResponse"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "Currencies.DataModel": {
+        "required": [
+          "CurrencyOneData",
+          "CurrencyTwoData"
+        ],
+        "type": "object",
+        "properties": {
+          "CurrencyOneData": {
+            "$ref": "#/components/schemas/Currencies.Details"
+          },
+          "CurrencyTwoData": {
+            "$ref": "#/components/schemas/Currencies.Details"
+          }
+        }
+      },
+      "Currencies.Details": {
+        "required": [
+          "CurrencyItemId",
+          "ValueTraded",
+          "RelativePrice",
+          "StockValue",
+          "VolumeTraded",
+          "HighestStock"
+        ],
+        "type": "object",
+        "properties": {
+          "CurrencyItemId": {
+            "pattern": "^-?(?:0|[1-9]\\d*)$",
+            "type": [
+              "integer",
+              "string"
+            ],
+            "format": "int32"
+          },
+          "ValueTraded": {
+            "pattern": "^-?(?:0|[1-9]\\d*)(?:\\.\\d+)?$",
+            "type": [
+              "number",
+              "string"
+            ],
+            "format": "double"
+          },
+          "RelativePrice": {
+            "pattern": "^-?(?:0|[1-9]\\d*)(?:\\.\\d+)?$",
+            "type": [
+              "number",
+              "string"
+            ],
+            "format": "double"
+          },
+          "StockValue": {
+            "pattern": "^-?(?:0|[1-9]\\d*)(?:\\.\\d+)?$",
+            "type": [
+              "number",
+              "string"
+            ],
+            "format": "double"
+          },
+          "VolumeTraded": {
+            "pattern": "^-?(?:0|[1-9]\\d*)$",
+            "type": [
+              "integer",
+              "string"
+            ],
+            "format": "int64"
+          },
+          "HighestStock": {
+            "pattern": "^-?(?:0|[1-9]\\d*)$",
+            "type": [
+              "integer",
+              "string"
+            ],
+            "format": "int64"
+          }
+        }
+      },
+      "Currencies.GetByCategoryResponse": {
+        "required": [
+          "CurrentPage",
+          "Pages",
+          "Total",
+          "Items"
+        ],
+        "type": "object",
+        "properties": {
+          "CurrentPage": {
+            "pattern": "^-?(?:0|[1-9]\\d*)$",
+            "type": [
+              "integer",
+              "string"
+            ],
+            "format": "int32"
+          },
+          "Pages": {
+            "pattern": "^-?(?:0|[1-9]\\d*)$",
+            "type": [
+              "integer",
+              "string"
+            ],
+            "format": "int32"
+          },
+          "Total": {
+            "pattern": "^-?(?:0|[1-9]\\d*)$",
+            "type": [
+              "integer",
+              "string"
+            ],
+            "format": "int32"
+          },
+          "Items": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Currencies.Item"
+            }
+          }
+        }
+      },
+      "Currencies.GetPairHistoryResponse": {
+        "required": [
+          "History",
+          "Meta",
+          "BaseCurrencyApiId",
+          "BaseCurrencyBaseItemTypeId",
+          "BaseCurrencyText"
+        ],
+        "type": "object",
+        "properties": {
+          "History": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Currencies.Pair"
+            }
+          },
+          "Meta": {
+            "$ref": "#/components/schemas/Currencies.MetaModel"
+          },
+          "BaseCurrencyApiId": {
+            "type": [
+              "null",
+              "string"
+            ]
+          },
+          "BaseCurrencyBaseItemTypeId": {
+            "type": [
+              "null",
+              "string"
+            ]
+          },
+          "BaseCurrencyText": {
+            "type": "string"
+          }
+        }
+      },
+      "Currencies.GetResponse": {
+        "required": [
+          "CurrencyItemId",
+          "ItemId",
+          "CurrencyCategoryId",
+          "ApiId",
+          "BaseItemTypeId",
+          "Text",
+          "CategoryApiId",
+          "IconUrl",
+          "ItemMetadata",
+          "PriceLogs",
+          "CurrentPrice"
+        ],
+        "type": "object",
+        "properties": {
+          "CurrencyItemId": {
+            "pattern": "^-?(?:0|[1-9]\\d*)$",
+            "type": [
+              "integer",
+              "string"
+            ],
+            "format": "int32"
+          },
+          "ItemId": {
+            "pattern": "^-?(?:0|[1-9]\\d*)$",
+            "type": [
+              "integer",
+              "string"
+            ],
+            "format": "int32"
+          },
+          "CurrencyCategoryId": {
+            "pattern": "^-?(?:0|[1-9]\\d*)$",
+            "type": [
+              "integer",
+              "string"
+            ],
+            "format": "int32"
+          },
+          "ApiId": {
+            "type": [
+              "null",
+              "string"
+            ]
+          },
+          "BaseItemTypeId": {
+            "type": [
+              "null",
+              "string"
+            ]
+          },
+          "Text": {
+            "type": "string"
+          },
+          "CategoryApiId": {
+            "type": "string"
+          },
+          "IconUrl": {
+            "type": [
+              "null",
+              "string"
+            ]
+          },
+          "ItemMetadata": {
+            "type": [
+              "null",
+              "object"
+            ]
+          },
+          "PriceLogs": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Currencies.PriceLogEntry"
+            }
+          },
+          "CurrentPrice": {
+            "pattern": "^-?(?:0|[1-9]\\d*)(?:\\.\\d+)?(?:[eE][+-]?\\d+)?$",
+            "type": [
+              "null",
+              "number",
+              "string"
+            ],
+            "format": "double"
+          }
+        }
+      },
+      "Currencies.Item": {
+        "required": [
+          "CurrencyItemId",
+          "ItemId",
+          "CurrencyCategoryId",
+          "ApiId",
+          "BaseItemTypeId",
+          "Text",
+          "CategoryApiId",
+          "IconUrl",
+          "ItemMetadata",
+          "PriceLogs",
+          "CurrentPrice",
+          "CurrentQuantity"
+        ],
+        "type": "object",
+        "properties": {
+          "CurrencyItemId": {
+            "pattern": "^-?(?:0|[1-9]\\d*)$",
+            "type": [
+              "integer",
+              "string"
+            ],
+            "format": "int32"
+          },
+          "ItemId": {
+            "pattern": "^-?(?:0|[1-9]\\d*)$",
+            "type": [
+              "integer",
+              "string"
+            ],
+            "format": "int32"
+          },
+          "CurrencyCategoryId": {
+            "pattern": "^-?(?:0|[1-9]\\d*)$",
+            "type": [
+              "integer",
+              "string"
+            ],
+            "format": "int32"
+          },
+          "ApiId": {
+            "type": [
+              "null",
+              "string"
+            ]
+          },
+          "BaseItemTypeId": {
+            "type": [
+              "null",
+              "string"
+            ]
+          },
+          "Text": {
+            "type": "string"
+          },
+          "CategoryApiId": {
+            "type": "string"
+          },
+          "IconUrl": {
+            "type": [
+              "null",
+              "string"
+            ]
+          },
+          "ItemMetadata": {
+            "type": [
+              "null",
+              "object"
+            ]
+          },
+          "PriceLogs": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Currencies.PriceLogEntry"
+            }
+          },
+          "CurrentPrice": {
+            "pattern": "^-?(?:0|[1-9]\\d*)(?:\\.\\d+)?(?:[eE][+-]?\\d+)?$",
+            "type": [
+              "null",
+              "number",
+              "string"
+            ],
+            "format": "float"
+          },
+          "CurrentQuantity": {
+            "pattern": "^-?(?:0|[1-9]\\d*)$",
+            "type": [
+              "null",
+              "integer",
+              "string"
+            ],
+            "format": "int32"
+          }
+        }
+      },
+      "Currencies.MetaModel": {
+        "required": [
+          "HasMore"
+        ],
+        "type": "object",
+        "properties": {
+          "HasMore": {
+            "type": "boolean"
+          }
+        }
+      },
+      "Currencies.Pair": {
+        "required": [
+          "Epoch",
+          "Data"
+        ],
+        "type": "object",
+        "properties": {
+          "Epoch": {
+            "pattern": "^-?(?:0|[1-9]\\d*)$",
+            "type": [
+              "integer",
+              "string"
+            ],
+            "format": "int32"
+          },
+          "Data": {
+            "$ref": "#/components/schemas/Currencies.DataModel"
+          }
+        }
+      },
+      "Currencies.PriceLogEntry": {
+        "required": [
+          "Price",
+          "Time",
+          "Quantity"
+        ],
+        "type": "object",
+        "properties": {
+          "Price": {
+            "pattern": "^-?(?:0|[1-9]\\d*)(?:\\.\\d+)?(?:[eE][+-]?\\d+)?$",
+            "type": [
+              "number",
+              "string"
+            ],
+            "format": "double"
+          },
+          "Time": {
+            "format": "date-time"
+          },
+          "Quantity": {
+            "pattern": "^-?(?:0|[1-9]\\d*)$",
+            "type": [
+              "integer",
+              "string"
+            ],
+            "format": "int32"
+          }
+        }
+      },
+      "Items.CurrencyCategory": {
+        "required": [
+          "CurrencyCategoryId",
+          "ApiId",
+          "Label",
+          "Icon"
+        ],
+        "type": "object",
+        "properties": {
+          "CurrencyCategoryId": {
+            "pattern": "^-?(?:0|[1-9]\\d*)$",
+            "type": [
+              "integer",
+              "string"
+            ],
+            "format": "int32"
+          },
+          "ApiId": {
+            "type": "string"
+          },
+          "Label": {
+            "type": "string"
+          },
+          "Icon": {
+            "type": "string"
+          }
+        }
+      },
+      "Items.DailyStat": {
+        "required": [
+          "Time",
+          "Open",
+          "High",
+          "Low",
+          "Close",
+          "Average",
+          "Volume"
+        ],
+        "type": "object",
+        "properties": {
+          "Time": {
+            "type": "string",
+            "format": "date"
+          },
+          "Open": {
+            "pattern": "^-?(?:0|[1-9]\\d*)(?:\\.\\d+)?(?:[eE][+-]?\\d+)?$",
+            "type": [
+              "number",
+              "string"
+            ],
+            "format": "double"
+          },
+          "High": {
+            "pattern": "^-?(?:0|[1-9]\\d*)(?:\\.\\d+)?(?:[eE][+-]?\\d+)?$",
+            "type": [
+              "number",
+              "string"
+            ],
+            "format": "double"
+          },
+          "Low": {
+            "pattern": "^-?(?:0|[1-9]\\d*)(?:\\.\\d+)?(?:[eE][+-]?\\d+)?$",
+            "type": [
+              "number",
+              "string"
+            ],
+            "format": "double"
+          },
+          "Close": {
+            "pattern": "^-?(?:0|[1-9]\\d*)(?:\\.\\d+)?(?:[eE][+-]?\\d+)?$",
+            "type": [
+              "number",
+              "string"
+            ],
+            "format": "double"
+          },
+          "Average": {
+            "pattern": "^-?(?:0|[1-9]\\d*)(?:\\.\\d+)?(?:[eE][+-]?\\d+)?$",
+            "type": [
+              "number",
+              "string"
+            ],
+            "format": "double"
+          },
+          "Volume": {
+            "pattern": "^-?(?:0|[1-9]\\d*)$",
+            "type": [
+              "integer",
+              "string"
+            ],
+            "format": "int32"
+          }
+        }
+      },
+      "Items.GetCategoriesResponse": {
+        "required": [
+          "UniqueCategories",
+          "CurrencyCategories"
+        ],
+        "type": "object",
+        "properties": {
+          "UniqueCategories": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Items.ItemCategory"
+            }
+          },
+          "CurrencyCategories": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Items.CurrencyCategory"
+            }
+          }
+        }
+      },
+      "Items.GetDailyStatsHistoryResponse": {
+        "required": [
+          "DailyStats",
+          "HasMore",
+          "BaseCurrencyApiId",
+          "BaseCurrencyBaseItemTypeId",
+          "BaseCurrencyText"
+        ],
+        "type": "object",
+        "properties": {
+          "DailyStats": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Items.DailyStat"
+            }
+          },
+          "HasMore": {
+            "type": "boolean"
+          },
+          "BaseCurrencyApiId": {
+            "type": [
+              "null",
+              "string"
+            ]
+          },
+          "BaseCurrencyBaseItemTypeId": {
+            "type": [
+              "null",
+              "string"
+            ]
+          },
+          "BaseCurrencyText": {
+            "type": "string"
+          }
+        }
+      },
+      "Items.GetItemResponse": {
+        "required": [
+          "ItemId",
+          "CategoryApiId",
+          "Text",
+          "Name",
+          "Type",
+          "ApiId",
+          "BaseItemTypeId",
+          "CurrentPrice",
+          "IconUrl"
+        ],
+        "type": "object",
+        "properties": {
+          "ItemId": {
+            "pattern": "^-?(?:0|[1-9]\\d*)$",
+            "type": [
+              "integer",
+              "string"
+            ],
+            "format": "int32"
+          },
+          "CategoryApiId": {
+            "type": "string"
+          },
+          "Text": {
+            "type": "string"
+          },
+          "Name": {
+            "type": [
+              "null",
+              "string"
+            ]
+          },
+          "Type": {
+            "type": [
+              "null",
+              "string"
+            ]
+          },
+          "ApiId": {
+            "type": [
+              "null",
+              "string"
+            ]
+          },
+          "BaseItemTypeId": {
+            "type": [
+              "null",
+              "string"
+            ]
+          },
+          "CurrentPrice": {
+            "pattern": "^-?(?:0|[1-9]\\d*)(?:\\.\\d+)?(?:[eE][+-]?\\d+)?$",
+            "type": [
+              "number",
+              "string"
+            ],
+            "format": "double"
+          },
+          "IconUrl": {
+            "type": [
+              "null",
+              "string"
+            ]
+          }
+        }
+      },
+      "Items.ItemCategory": {
+        "required": [
+          "ItemCategoryId",
+          "ApiId",
+          "Label",
+          "Icon"
+        ],
+        "type": "object",
+        "properties": {
+          "ItemCategoryId": {
+            "pattern": "^-?(?:0|[1-9]\\d*)$",
+            "type": [
+              "integer",
+              "string"
+            ],
+            "format": "int32"
+          },
+          "ApiId": {
+            "type": "string"
+          },
+          "Label": {
+            "type": "string"
+          },
+          "Icon": {
+            "type": "string"
+          }
+        }
+      },
+      "Leagues.CurrencyItemModel": {
+        "required": [
+          "CurrencyItemId",
+          "ItemId",
+          "CurrencyCategoryId",
+          "ApiId",
+          "BaseItemTypeId",
+          "Text",
+          "CategoryApiId",
+          "IconUrl",
+          "ItemMetadata"
+        ],
+        "type": "object",
+        "properties": {
+          "CurrencyItemId": {
+            "pattern": "^-?(?:0|[1-9]\\d*)$",
+            "type": [
+              "integer",
+              "string"
+            ],
+            "format": "int32"
+          },
+          "ItemId": {
+            "pattern": "^-?(?:0|[1-9]\\d*)$",
+            "type": [
+              "integer",
+              "string"
+            ],
+            "format": "int32"
+          },
+          "CurrencyCategoryId": {
+            "pattern": "^-?(?:0|[1-9]\\d*)$",
+            "type": [
+              "integer",
+              "string"
+            ],
+            "format": "int32"
+          },
+          "ApiId": {
+            "type": [
+              "null",
+              "string"
+            ]
+          },
+          "BaseItemTypeId": {
+            "type": [
+              "null",
+              "string"
+            ]
+          },
+          "Text": {
+            "type": "string"
+          },
+          "CategoryApiId": {
+            "type": "string"
+          },
+          "IconUrl": {
+            "type": [
+              "null",
+              "string"
+            ]
+          },
+          "ItemMetadata": {
+            "type": [
+              "null",
+              "object"
+            ]
+          }
+        }
+      },
+      "Leagues.DataModel": {
+        "required": [
+          "Epoch",
+          "MarketCap",
+          "Volume"
+        ],
+        "type": "object",
+        "properties": {
+          "Epoch": {
+            "pattern": "^-?(?:0|[1-9]\\d*)$",
+            "type": [
+              "integer",
+              "string"
+            ],
+            "format": "int32"
+          },
+          "MarketCap": {
+            "pattern": "^-?(?:0|[1-9]\\d*)(?:\\.\\d+)?$",
+            "type": [
+              "number",
+              "string"
+            ],
+            "format": "double"
+          },
+          "Volume": {
+            "pattern": "^-?(?:0|[1-9]\\d*)(?:\\.\\d+)?$",
+            "type": [
+              "number",
+              "string"
+            ],
+            "format": "double"
+          }
+        }
+      },
+      "Leagues.GetExchangeSnapshotResponse": {
+        "required": [
+          "Epoch",
+          "Volume",
+          "MarketCap",
+          "BaseCurrencyApiId",
+          "BaseCurrencyBaseItemTypeId",
+          "BaseCurrencyText"
+        ],
+        "type": "object",
+        "properties": {
+          "Epoch": {
+            "pattern": "^-?(?:0|[1-9]\\d*)$",
+            "type": [
+              "integer",
+              "string"
+            ],
+            "format": "int32"
+          },
+          "Volume": {
+            "pattern": "^-?(?:0|[1-9]\\d*)(?:\\.\\d+)?$",
+            "type": [
+              "number",
+              "string"
+            ],
+            "format": "double"
+          },
+          "MarketCap": {
+            "pattern": "^-?(?:0|[1-9]\\d*)(?:\\.\\d+)?$",
+            "type": [
+              "number",
+              "string"
+            ],
+            "format": "double"
+          },
+          "BaseCurrencyApiId": {
+            "type": [
+              "null",
+              "string"
+            ]
+          },
+          "BaseCurrencyBaseItemTypeId": {
+            "type": [
+              "null",
+              "string"
+            ]
+          },
+          "BaseCurrencyText": {
+            "type": "string"
+          }
+        }
+      },
+      "Leagues.GetResponse": {
+        "required": [
+          "Value",
+          "ShortName",
+          "IsCurrent",
+          "DivinePrice",
+          "ChaosDivinePrice",
+          "BaseCurrencyApiId",
+          "BaseCurrencyBaseItemTypeId",
+          "BaseCurrencyText",
+          "BaseCurrencyIconUrl",
+          "ExaltedCurrencyText",
+          "ExaltedCurrencyIconUrl",
+          "DivineCurrencyText",
+          "DivineCurrencyIconUrl",
+          "ChaosCurrencyText",
+          "ChaosCurrencyIconUrl",
+          "DefaultCurrency"
+        ],
+        "type": "object",
+        "properties": {
+          "Value": {
+            "type": "string"
+          },
+          "ShortName": {
+            "type": "string"
+          },
+          "IsCurrent": {
+            "type": "boolean"
+          },
+          "DivinePrice": {
+            "pattern": "^-?(?:0|[1-9]\\d*)(?:\\.\\d+)?(?:[eE][+-]?\\d+)?$",
+            "type": [
+              "number",
+              "string"
+            ],
+            "format": "double"
+          },
+          "ChaosDivinePrice": {
+            "pattern": "^-?(?:0|[1-9]\\d*)(?:\\.\\d+)?(?:[eE][+-]?\\d+)?$",
+            "type": [
+              "number",
+              "string"
+            ],
+            "format": "double"
+          },
+          "BaseCurrencyApiId": {
+            "type": [
+              "null",
+              "string"
+            ]
+          },
+          "BaseCurrencyBaseItemTypeId": {
+            "type": [
+              "null",
+              "string"
+            ]
+          },
+          "BaseCurrencyText": {
+            "type": "string"
+          },
+          "BaseCurrencyIconUrl": {
+            "type": [
+              "null",
+              "string"
+            ]
+          },
+          "ExaltedCurrencyText": {
+            "type": "string"
+          },
+          "ExaltedCurrencyIconUrl": {
+            "type": [
+              "null",
+              "string"
+            ]
+          },
+          "DivineCurrencyText": {
+            "type": "string"
+          },
+          "DivineCurrencyIconUrl": {
+            "type": [
+              "null",
+              "string"
+            ]
+          },
+          "ChaosCurrencyText": {
+            "type": "string"
+          },
+          "ChaosCurrencyIconUrl": {
+            "type": [
+              "null",
+              "string"
+            ]
+          },
+          "DefaultCurrency": {
+            "$ref": "#/components/schemas/Leagues.LeagueCurrency"
+          }
+        }
+      },
+      "Leagues.GetSnapshotHistoryResponse": {
+        "required": [
+          "Data",
+          "Meta",
+          "BaseCurrencyApiId",
+          "BaseCurrencyBaseItemTypeId",
+          "BaseCurrencyText"
+        ],
+        "type": "object",
+        "properties": {
+          "Data": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Leagues.DataModel"
+            }
+          },
+          "Meta": {
+            "$ref": "#/components/schemas/Leagues.MetaModel"
+          },
+          "BaseCurrencyApiId": {
+            "type": [
+              "null",
+              "string"
+            ]
+          },
+          "BaseCurrencyBaseItemTypeId": {
+            "type": [
+              "null",
+              "string"
+            ]
+          },
+          "BaseCurrencyText": {
+            "type": "string"
+          }
+        }
+      },
+      "Leagues.GetSnapshotPairsResponse": {
+        "required": [
+          "CurrencyExchangeSnapshotPairId",
+          "CurrencyExchangeSnapshotId",
+          "Volume",
+          "BaseCurrencyApiId",
+          "BaseCurrencyBaseItemTypeId",
+          "BaseCurrencyText",
+          "CurrencyOne",
+          "CurrencyTwo",
+          "CurrencyOneData",
+          "CurrencyTwoData"
+        ],
+        "type": "object",
+        "properties": {
+          "CurrencyExchangeSnapshotPairId": {
+            "pattern": "^-?(?:0|[1-9]\\d*)$",
+            "type": [
+              "integer",
+              "string"
+            ],
+            "format": "int32"
+          },
+          "CurrencyExchangeSnapshotId": {
+            "pattern": "^-?(?:0|[1-9]\\d*)$",
+            "type": [
+              "integer",
+              "string"
+            ],
+            "format": "int32"
+          },
+          "Volume": {
+            "pattern": "^-?(?:0|[1-9]\\d*)(?:\\.\\d+)?$",
+            "type": [
+              "number",
+              "string"
+            ],
+            "format": "double"
+          },
+          "BaseCurrencyApiId": {
+            "type": [
+              "null",
+              "string"
+            ]
+          },
+          "BaseCurrencyBaseItemTypeId": {
+            "type": [
+              "null",
+              "string"
+            ]
+          },
+          "BaseCurrencyText": {
+            "type": "string"
+          },
+          "CurrencyOne": {
+            "$ref": "#/components/schemas/Leagues.CurrencyItemModel"
+          },
+          "CurrencyTwo": {
+            "$ref": "#/components/schemas/Leagues.CurrencyItemModel"
+          },
+          "CurrencyOneData": {
+            "$ref": "#/components/schemas/Leagues.PairDataModel"
+          },
+          "CurrencyTwoData": {
+            "$ref": "#/components/schemas/Leagues.PairDataModel"
+          }
+        }
+      },
+      "Leagues.LeagueCurrency": {
+        "required": [
+          "ApiId",
+          "BaseItemTypeId",
+          "Text",
+          "IconUrl",
+          "RelativePrice"
+        ],
+        "type": "object",
+        "properties": {
+          "ApiId": {
+            "type": [
+              "null",
+              "string"
+            ]
+          },
+          "BaseItemTypeId": {
+            "type": [
+              "null",
+              "string"
+            ]
+          },
+          "Text": {
+            "type": "string"
+          },
+          "IconUrl": {
+            "type": [
+              "null",
+              "string"
+            ]
+          },
+          "RelativePrice": {
+            "pattern": "^-?(?:0|[1-9]\\d*)(?:\\.\\d+)?(?:[eE][+-]?\\d+)?$",
+            "type": [
+              "number",
+              "string"
+            ],
+            "format": "double"
+          }
+        }
+      },
+      "Leagues.MetaModel": {
+        "required": [
+          "HasMore"
+        ],
+        "type": "object",
+        "properties": {
+          "HasMore": {
+            "type": "boolean"
+          }
+        }
+      },
+      "Leagues.PairDataModel": {
+        "required": [
+          "ValueTraded",
+          "RelativePrice",
+          "StockValue",
+          "VolumeTraded",
+          "HighestStock"
+        ],
+        "type": "object",
+        "properties": {
+          "ValueTraded": {
+            "pattern": "^-?(?:0|[1-9]\\d*)(?:\\.\\d+)?$",
+            "type": [
+              "number",
+              "string"
+            ],
+            "format": "double"
+          },
+          "RelativePrice": {
+            "pattern": "^-?(?:0|[1-9]\\d*)(?:\\.\\d+)?$",
+            "type": [
+              "number",
+              "string"
+            ],
+            "format": "double"
+          },
+          "StockValue": {
+            "pattern": "^-?(?:0|[1-9]\\d*)(?:\\.\\d+)?$",
+            "type": [
+              "number",
+              "string"
+            ],
+            "format": "double"
+          },
+          "VolumeTraded": {
+            "pattern": "^-?(?:0|[1-9]\\d*)$",
+            "type": [
+              "integer",
+              "string"
+            ],
+            "format": "int64"
+          },
+          "HighestStock": {
+            "pattern": "^-?(?:0|[1-9]\\d*)$",
+            "type": [
+              "integer",
+              "string"
+            ],
+            "format": "int64"
+          }
+        }
+      },
+      "Leagues.ReferenceCurrency": {
+        "required": [
+          "ApiId",
+          "BaseItemTypeId",
+          "Text",
+          "IconUrl",
+          "RelativePrice"
+        ],
+        "type": "object",
+        "properties": {
+          "ApiId": {
+            "type": [
+              "null",
+              "string"
+            ]
+          },
+          "BaseItemTypeId": {
+            "type": [
+              "null",
+              "string"
+            ]
+          },
+          "Text": {
+            "type": "string"
+          },
+          "IconUrl": {
+            "type": [
+              "null",
+              "string"
+            ]
+          },
+          "RelativePrice": {
+            "pattern": "^-?(?:0|[1-9]\\d*)(?:\\.\\d+)?(?:[eE][+-]?\\d+)?$",
+            "type": [
+              "number",
+              "string"
+            ],
+            "format": "double"
+          }
+        }
+      },
+      "Realms.GetFiltersResponse": {
+        "required": [
+          "Filters"
+        ],
+        "type": "object",
+        "properties": {
+          "Filters": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Realms.SearchOption"
+            }
+          }
+        }
+      },
+      "Realms.GetLandingSplashInfoResponse": {
+        "required": [
+          "Items"
+        ],
+        "type": "object",
+        "properties": {
+          "Items": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Realms.Item"
+            }
+          }
+        }
+      },
+      "Realms.GetResponse": {
+        "required": [
+          "Value",
+          "Label",
+          "GameApiId",
+          "RealmApiId",
+          "TradeApiPath",
+          "DefaultLeagueValue"
+        ],
+        "type": "object",
+        "properties": {
+          "Value": {
+            "type": "string"
+          },
+          "Label": {
+            "type": "string"
+          },
+          "GameApiId": {
+            "type": "string"
+          },
+          "RealmApiId": {
+            "type": "string"
+          },
+          "TradeApiPath": {
+            "type": "string"
+          },
+          "DefaultLeagueValue": {
+            "type": "string"
+          }
+        }
+      },
+      "Realms.Item": {
+        "required": [
+          "CurrencyItemId",
+          "ItemId",
+          "CurrencyCategoryId",
+          "ApiId",
+          "BaseItemTypeId",
+          "Text",
+          "CategoryApiId",
+          "IconUrl",
+          "ItemMetadata",
+          "PriceLogs",
+          "CurrentPrice"
+        ],
+        "type": "object",
+        "properties": {
+          "CurrencyItemId": {
+            "pattern": "^-?(?:0|[1-9]\\d*)$",
+            "type": [
+              "integer",
+              "string"
+            ],
+            "format": "int32"
+          },
+          "ItemId": {
+            "pattern": "^-?(?:0|[1-9]\\d*)$",
+            "type": [
+              "integer",
+              "string"
+            ],
+            "format": "int32"
+          },
+          "CurrencyCategoryId": {
+            "pattern": "^-?(?:0|[1-9]\\d*)$",
+            "type": [
+              "integer",
+              "string"
+            ],
+            "format": "int32"
+          },
+          "ApiId": {
+            "type": [
+              "null",
+              "string"
+            ]
+          },
+          "BaseItemTypeId": {
+            "type": [
+              "null",
+              "string"
+            ]
+          },
+          "Text": {
+            "type": "string"
+          },
+          "CategoryApiId": {
+            "type": "string"
+          },
+          "IconUrl": {
+            "type": [
+              "null",
+              "string"
+            ]
+          },
+          "ItemMetadata": {
+            "type": [
+              "null",
+              "object"
+            ]
+          },
+          "PriceLogs": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Realms.PriceLogEntry"
+            }
+          },
+          "CurrentPrice": {
+            "pattern": "^-?(?:0|[1-9]\\d*)(?:\\.\\d+)?(?:[eE][+-]?\\d+)?$",
+            "type": [
+              "null",
+              "number",
+              "string"
+            ],
+            "format": "double"
+          }
+        }
+      },
+      "Realms.PriceLogEntry": {
+        "required": [
+          "Price",
+          "Time",
+          "Quantity"
+        ],
+        "type": "object",
+        "properties": {
+          "Price": {
+            "pattern": "^-?(?:0|[1-9]\\d*)(?:\\.\\d+)?(?:[eE][+-]?\\d+)?$",
+            "type": [
+              "number",
+              "string"
+            ],
+            "format": "double"
+          },
+          "Time": {
+            "format": "date-time"
+          },
+          "Quantity": {
+            "pattern": "^-?(?:0|[1-9]\\d*)$",
+            "type": [
+              "integer",
+              "string"
+            ],
+            "format": "int32"
+          }
+        }
+      },
+      "Realms.SearchOption": {
+        "required": [
+          "DisplayName",
+          "Category",
+          "Identifier",
+          "ItemKind"
+        ],
+        "type": "object",
+        "properties": {
+          "DisplayName": {
+            "type": "string"
+          },
+          "Category": {
+            "type": "string"
+          },
+          "Identifier": {
+            "type": "string"
+          },
+          "ItemKind": {
+            "type": "string"
+          }
+        }
+      },
+      "Uniques.GetByCategoryResponse": {
+        "required": [
+          "CurrentPage",
+          "Pages",
+          "Total",
+          "Items"
+        ],
+        "type": "object",
+        "properties": {
+          "CurrentPage": {
+            "pattern": "^-?(?:0|[1-9]\\d*)$",
+            "type": [
+              "integer",
+              "string"
+            ],
+            "format": "int32"
+          },
+          "Pages": {
+            "pattern": "^-?(?:0|[1-9]\\d*)$",
+            "type": [
+              "integer",
+              "string"
+            ],
+            "format": "int32"
+          },
+          "Total": {
+            "pattern": "^-?(?:0|[1-9]\\d*)$",
+            "type": [
+              "integer",
+              "string"
+            ],
+            "format": "int32"
+          },
+          "Items": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Uniques.Item"
+            }
+          }
+        }
+      },
+      "Uniques.Item": {
+        "required": [
+          "UniqueItemId",
+          "ItemId",
+          "IconUrl",
+          "Text",
+          "Name",
+          "CategoryApiId",
+          "ItemMetadata",
+          "Type",
+          "IsChanceable",
+          "PriceLogs",
+          "CurrentPrice",
+          "CurrentQuantity"
+        ],
+        "type": "object",
+        "properties": {
+          "UniqueItemId": {
+            "pattern": "^-?(?:0|[1-9]\\d*)$",
+            "type": [
+              "integer",
+              "string"
+            ],
+            "format": "int32"
+          },
+          "ItemId": {
+            "pattern": "^-?(?:0|[1-9]\\d*)$",
+            "type": [
+              "integer",
+              "string"
+            ],
+            "format": "int32"
+          },
+          "IconUrl": {
+            "type": [
+              "null",
+              "string"
+            ]
+          },
+          "Text": {
+            "type": "string"
+          },
+          "Name": {
+            "type": "string"
+          },
+          "CategoryApiId": {
+            "type": "string"
+          },
+          "ItemMetadata": {
+            "type": [
+              "null",
+              "object"
+            ]
+          },
+          "Type": {
+            "type": "string"
+          },
+          "IsChanceable": {
+            "type": [
+              "null",
+              "boolean"
+            ]
+          },
+          "PriceLogs": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Uniques.PriceLogEntry"
+            }
+          },
+          "CurrentPrice": {
+            "pattern": "^-?(?:0|[1-9]\\d*)(?:\\.\\d+)?(?:[eE][+-]?\\d+)?$",
+            "type": [
+              "null",
+              "number",
+              "string"
+            ],
+            "format": "double"
+          },
+          "CurrentQuantity": {
+            "pattern": "^-?(?:0|[1-9]\\d*)$",
+            "type": [
+              "null",
+              "integer",
+              "string"
+            ],
+            "format": "int32"
+          }
+        }
+      },
+      "Uniques.PriceLogEntry": {
+        "required": [
+          "Price",
+          "Time",
+          "Quantity"
+        ],
+        "type": "object",
+        "properties": {
+          "Price": {
+            "pattern": "^-?(?:0|[1-9]\\d*)(?:\\.\\d+)?(?:[eE][+-]?\\d+)?$",
+            "type": [
+              "number",
+              "string"
+            ],
+            "format": "double"
+          },
+          "Time": {
+            "format": "date-time"
+          },
+          "Quantity": {
+            "pattern": "^-?(?:0|[1-9]\\d*)$",
+            "type": [
+              "integer",
+              "string"
+            ],
+            "format": "int32"
+          }
+        }
+      }
+    }
+  },
+  "tags": [
+    {
+      "name": "ReadyHandler"
+    },
+    {
+      "name": "Poe2scout.Api"
+    },
+    {
+      "name": "Currencies"
+    },
+    {
+      "name": "Items"
+    },
+    {
+      "name": "Leagues"
+    },
+    {
+      "name": "Realms"
+    },
+    {
+      "name": "Uniques"
+    }
+  ]
+}

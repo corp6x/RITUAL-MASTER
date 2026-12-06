@@ -1,0 +1,242 @@
+[
+  {
+    "name": ".gitignore",
+    "path": "renderer/public/data/.gitignore",
+    "sha": "91afddc5416bcc00e66c37cacab2b66497e4dd33",
+    "size": 12,
+    "url": "https://api.github.com/repos/Kvan7/Exiled-Exchange-2/contents/renderer/public/data/.gitignore?ref=master",
+    "html_url": "https://github.com/Kvan7/Exiled-Exchange-2/blob/master/renderer/public/data/.gitignore",
+    "git_url": "https://api.github.com/repos/Kvan7/Exiled-Exchange-2/git/blobs/91afddc5416bcc00e66c37cacab2b66497e4dd33",
+    "download_url": "https://raw.githubusercontent.com/Kvan7/Exiled-Exchange-2/master/renderer/public/data/.gitignore",
+    "type": "file",
+    "_links": {
+      "self": "https://api.github.com/repos/Kvan7/Exiled-Exchange-2/contents/renderer/public/data/.gitignore?ref=master",
+      "git": "https://api.github.com/repos/Kvan7/Exiled-Exchange-2/git/blobs/91afddc5416bcc00e66c37cacab2b66497e4dd33",
+      "html": "https://github.com/Kvan7/Exiled-Exchange-2/blob/master/renderer/public/data/.gitignore"
+    }
+  },
+  {
+    "name": "cmn-Hant",
+    "path": "renderer/public/data/cmn-Hant",
+    "sha": "2f0e0ade9e0b2da325cec0da128e4af54e36651c",
+    "size": 0,
+    "url": "https://api.github.com/repos/Kvan7/Exiled-Exchange-2/contents/renderer/public/data/cmn-Hant?ref=master",
+    "html_url": "https://github.com/Kvan7/Exiled-Exchange-2/tree/master/renderer/public/data/cmn-Hant",
+    "git_url": "https://api.github.com/repos/Kvan7/Exiled-Exchange-2/git/trees/2f0e0ade9e0b2da325cec0da128e4af54e36651c",
+    "download_url": null,
+    "type": "dir",
+    "_links": {
+      "self": "https://api.github.com/repos/Kvan7/Exiled-Exchange-2/contents/renderer/public/data/cmn-Hant?ref=master",
+      "git": "https://api.github.com/repos/Kvan7/Exiled-Exchange-2/git/trees/2f0e0ade9e0b2da325cec0da128e4af54e36651c",
+      "html": "https://github.com/Kvan7/Exiled-Exchange-2/tree/master/renderer/public/data/cmn-Hant"
+    }
+  },
+  {
+    "name": "de",
+    "path": "renderer/public/data/de",
+    "sha": "bce422e95bd0f1619a9f353d1e3d9ea146c06e8c",
+    "size": 0,
+    "url": "https://api.github.com/repos/Kvan7/Exiled-Exchange-2/contents/renderer/public/data/de?ref=master",
+    "html_url": "https://github.com/Kvan7/Exiled-Exchange-2/tree/master/renderer/public/data/de",
+    "git_url": "https://api.github.com/repos/Kvan7/Exiled-Exchange-2/git/trees/bce422e95bd0f1619a9f353d1e3d9ea146c06e8c",
+    "download_url": null,
+    "type": "dir",
+    "_links": {
+      "self": "https://api.github.com/repos/Kvan7/Exiled-Exchange-2/contents/renderer/public/data/de?ref=master",
+      "git": "https://api.github.com/repos/Kvan7/Exiled-Exchange-2/git/trees/bce422e95bd0f1619a9f353d1e3d9ea146c06e8c",
+      "html": "https://github.com/Kvan7/Exiled-Exchange-2/tree/master/renderer/public/data/de"
+    }
+  },
+  {
+    "name": "en",
+    "path": "renderer/public/data/en",
+    "sha": "cf6b1ce2039f668458259257d66f62c222413e3c",
+    "size": 0,
+    "url": "https://api.github.com/repos/Kvan7/Exiled-Exchange-2/contents/renderer/public/data/en?ref=master",
+    "html_url": "https://github.com/Kvan7/Exiled-Exchange-2/tree/master/renderer/public/data/en",
+    "git_url": "https://api.github.com/repos/Kvan7/Exiled-Exchange-2/git/trees/cf6b1ce2039f668458259257d66f62c222413e3c",
+    "download_url": null,
+    "type": "dir",
+    "_links": {
+      "self": "https://api.github.com/repos/Kvan7/Exiled-Exchange-2/contents/renderer/public/data/en?ref=master",
+      "git": "https://api.github.com/repos/Kvan7/Exiled-Exchange-2/git/trees/cf6b1ce2039f668458259257d66f62c222413e3c",
+      "html": "https://github.com/Kvan7/Exiled-Exchange-2/tree/master/renderer/public/data/en"
+    }
+  },
+  {
+    "name": "es",
+    "path": "renderer/public/data/es",
+    "sha": "81c974ab185709913eca076aba317b0c7877a1f5",
+    "size": 0,
+    "url": "https://api.github.com/repos/Kvan7/Exiled-Exchange-2/contents/renderer/public/data/es?ref=master",
+    "html_url": "https://github.com/Kvan7/Exiled-Exchange-2/tree/master/renderer/public/data/es",
+    "git_url": "https://api.github.com/repos/Kvan7/Exiled-Exchange-2/git/trees/81c974ab185709913eca076aba317b0c7877a1f5",
+    "download_url": null,
+    "type": "dir",
+    "_links": {
+      "self": "https://api.github.com/repos/Kvan7/Exiled-Exchange-2/contents/renderer/public/data/es?ref=master",
+      "git": "https://api.github.com/repos/Kvan7/Exiled-Exchange-2/git/trees/81c974ab185709913eca076aba317b0c7877a1f5",
+      "html": "https://github.com/Kvan7/Exiled-Exchange-2/tree/master/renderer/public/data/es"
+    }
+  },
+  {
+    "name": "fr",
+    "path": "renderer/public/data/fr",
+    "sha": "e3c01bb281f8e90329b23ef6befd319a5d34cdcb",
+    "size": 0,
+    "url": "https://api.github.com/repos/Kvan7/Exiled-Exchange-2/contents/renderer/public/data/fr?ref=master",
+    "html_url": "https://github.com/Kvan7/Exiled-Exchange-2/tree/master/renderer/public/data/fr",
+    "git_url": "https://api.github.com/repos/Kvan7/Exiled-Exchange-2/git/trees/e3c01bb281f8e90329b23ef6befd319a5d34cdcb",
+    "download_url": null,
+    "type": "dir",
+    "_links": {
+      "self": "https://api.github.com/repos/Kvan7/Exiled-Exchange-2/contents/renderer/public/data/fr?ref=master",
+      "git": "https://api.github.com/repos/Kvan7/Exiled-Exchange-2/git/trees/e3c01bb281f8e90329b23ef6befd319a5d34cdcb",
+      "html": "https://github.com/Kvan7/Exiled-Exchange-2/tree/master/renderer/public/data/fr"
+    }
+  },
+  {
+    "name": "item-drop.json",
+    "path": "renderer/public/data/item-drop.json",
+    "sha": "43c69d02387fabbe6cc6f22e7df0e1f5c9e8f572",
+    "size": 23700,
+    "url": "https://api.github.com/repos/Kvan7/Exiled-Exchange-2/contents/renderer/public/data/item-drop.json?ref=master",
+    "html_url": "https://github.com/Kvan7/Exiled-Exchange-2/blob/master/renderer/public/data/item-drop.json",
+    "git_url": "https://api.github.com/repos/Kvan7/Exiled-Exchange-2/git/blobs/43c69d02387fabbe6cc6f22e7df0e1f5c9e8f572",
+    "download_url": "https://raw.githubusercontent.com/Kvan7/Exiled-Exchange-2/master/renderer/public/data/item-drop.json",
+    "type": "file",
+    "_links": {
+      "self": "https://api.github.com/repos/Kvan7/Exiled-Exchange-2/contents/renderer/public/data/item-drop.json?ref=master",
+      "git": "https://api.github.com/repos/Kvan7/Exiled-Exchange-2/git/blobs/43c69d02387fabbe6cc6f22e7df0e1f5c9e8f572",
+      "html": "https://github.com/Kvan7/Exiled-Exchange-2/blob/master/renderer/public/data/item-drop.json"
+    }
+  },
+  {
+    "name": "item-drop.jsonc",
+    "path": "renderer/public/data/item-drop.jsonc",
+    "sha": "f772505b4523422375562991b0f7cca1f7f8a800",
+    "size": 25628,
+    "url": "https://api.github.com/repos/Kvan7/Exiled-Exchange-2/contents/renderer/public/data/item-drop.jsonc?ref=master",
+    "html_url": "https://github.com/Kvan7/Exiled-Exchange-2/blob/master/renderer/public/data/item-drop.jsonc",
+    "git_url": "https://api.github.com/repos/Kvan7/Exiled-Exchange-2/git/blobs/f772505b4523422375562991b0f7cca1f7f8a800",
+    "download_url": "https://raw.githubusercontent.com/Kvan7/Exiled-Exchange-2/master/renderer/public/data/item-drop.jsonc",
+    "type": "file",
+    "_links": {
+      "self": "https://api.github.com/repos/Kvan7/Exiled-Exchange-2/contents/renderer/public/data/item-drop.jsonc?ref=master",
+      "git": "https://api.github.com/repos/Kvan7/Exiled-Exchange-2/git/blobs/f772505b4523422375562991b0f7cca1f7f8a800",
+      "html": "https://github.com/Kvan7/Exiled-Exchange-2/blob/master/renderer/public/data/item-drop.jsonc"
+    }
+  },
+  {
+    "name": "ja",
+    "path": "renderer/public/data/ja",
+    "sha": "308a173f9cb5b83fca61b988f37ba55f527fceea",
+    "size": 0,
+    "url": "https://api.github.com/repos/Kvan7/Exiled-Exchange-2/contents/renderer/public/data/ja?ref=master",
+    "html_url": "https://github.com/Kvan7/Exiled-Exchange-2/tree/master/renderer/public/data/ja",
+    "git_url": "https://api.github.com/repos/Kvan7/Exiled-Exchange-2/git/trees/308a173f9cb5b83fca61b988f37ba55f527fceea",
+    "download_url": null,
+    "type": "dir",
+    "_links": {
+      "self": "https://api.github.com/repos/Kvan7/Exiled-Exchange-2/contents/renderer/public/data/ja?ref=master",
+      "git": "https://api.github.com/repos/Kvan7/Exiled-Exchange-2/git/trees/308a173f9cb5b83fca61b988f37ba55f527fceea",
+      "html": "https://github.com/Kvan7/Exiled-Exchange-2/tree/master/renderer/public/data/ja"
+    }
+  },
+  {
+    "name": "ko",
+    "path": "renderer/public/data/ko",
+    "sha": "cb8d25a9c10dcc75835b5649dcb156ce162e82cc",
+    "size": 0,
+    "url": "https://api.github.com/repos/Kvan7/Exiled-Exchange-2/contents/renderer/public/data/ko?ref=master",
+    "html_url": "https://github.com/Kvan7/Exiled-Exchange-2/tree/master/renderer/public/data/ko",
+    "git_url": "https://api.github.com/repos/Kvan7/Exiled-Exchange-2/git/trees/cb8d25a9c10dcc75835b5649dcb156ce162e82cc",
+    "download_url": null,
+    "type": "dir",
+    "_links": {
+      "self": "https://api.github.com/repos/Kvan7/Exiled-Exchange-2/contents/renderer/public/data/ko?ref=master",
+      "git": "https://api.github.com/repos/Kvan7/Exiled-Exchange-2/git/trees/cb8d25a9c10dcc75835b5649dcb156ce162e82cc",
+      "html": "https://github.com/Kvan7/Exiled-Exchange-2/tree/master/renderer/public/data/ko"
+    }
+  },
+  {
+    "name": "patrons.json",
+    "path": "renderer/public/data/patrons.json",
+    "sha": "7316e8a49d9d8c0d7c2d7573f3f409b9c10b128a",
+    "size": 9398,
+    "url": "https://api.github.com/repos/Kvan7/Exiled-Exchange-2/contents/renderer/public/data/patrons.json?ref=master",
+    "html_url": "https://github.com/Kvan7/Exiled-Exchange-2/blob/master/renderer/public/data/patrons.json",
+    "git_url": "https://api.github.com/repos/Kvan7/Exiled-Exchange-2/git/blobs/7316e8a49d9d8c0d7c2d7573f3f409b9c10b128a",
+    "download_url": "https://raw.githubusercontent.com/Kvan7/Exiled-Exchange-2/master/renderer/public/data/patrons.json",
+    "type": "file",
+    "_links": {
+      "self": "https://api.github.com/repos/Kvan7/Exiled-Exchange-2/contents/renderer/public/data/patrons.json?ref=master",
+      "git": "https://api.github.com/repos/Kvan7/Exiled-Exchange-2/git/blobs/7316e8a49d9d8c0d7c2d7573f3f409b9c10b128a",
+      "html": "https://github.com/Kvan7/Exiled-Exchange-2/blob/master/renderer/public/data/patrons.json"
+    }
+  },
+  {
+    "name": "pt",
+    "path": "renderer/public/data/pt",
+    "sha": "deedda8ea1d6a9e5442ab1811587f91af2ab118c",
+    "size": 0,
+    "url": "https://api.github.com/repos/Kvan7/Exiled-Exchange-2/contents/renderer/public/data/pt?ref=master",
+    "html_url": "https://github.com/Kvan7/Exiled-Exchange-2/tree/master/renderer/public/data/pt",
+    "git_url": "https://api.github.com/repos/Kvan7/Exiled-Exchange-2/git/trees/deedda8ea1d6a9e5442ab1811587f91af2ab118c",
+    "download_url": null,
+    "type": "dir",
+    "_links": {
+      "self": "https://api.github.com/repos/Kvan7/Exiled-Exchange-2/contents/renderer/public/data/pt?ref=master",
+      "git": "https://api.github.com/repos/Kvan7/Exiled-Exchange-2/git/trees/deedda8ea1d6a9e5442ab1811587f91af2ab118c",
+      "html": "https://github.com/Kvan7/Exiled-Exchange-2/tree/master/renderer/public/data/pt"
+    }
+  },
+  {
+    "name": "remnants.json",
+    "path": "renderer/public/data/remnants.json",
+    "sha": "ddf5b48e202ce6b87c2058541d11e86a1628d9af",
+    "size": 165749,
+    "url": "https://api.github.com/repos/Kvan7/Exiled-Exchange-2/contents/renderer/public/data/remnants.json?ref=master",
+    "html_url": "https://github.com/Kvan7/Exiled-Exchange-2/blob/master/renderer/public/data/remnants.json",
+    "git_url": "https://api.github.com/repos/Kvan7/Exiled-Exchange-2/git/blobs/ddf5b48e202ce6b87c2058541d11e86a1628d9af",
+    "download_url": "https://raw.githubusercontent.com/Kvan7/Exiled-Exchange-2/master/renderer/public/data/remnants.json",
+    "type": "file",
+    "_links": {
+      "self": "https://api.github.com/repos/Kvan7/Exiled-Exchange-2/contents/renderer/public/data/remnants.json?ref=master",
+      "git": "https://api.github.com/repos/Kvan7/Exiled-Exchange-2/git/blobs/ddf5b48e202ce6b87c2058541d11e86a1628d9af",
+      "html": "https://github.com/Kvan7/Exiled-Exchange-2/blob/master/renderer/public/data/remnants.json"
+    }
+  },
+  {
+    "name": "ru",
+    "path": "renderer/public/data/ru",
+    "sha": "60b21b76882037a9505380d1159122b97f6aa168",
+    "size": 0,
+    "url": "https://api.github.com/repos/Kvan7/Exiled-Exchange-2/contents/renderer/public/data/ru?ref=master",
+    "html_url": "https://github.com/Kvan7/Exiled-Exchange-2/tree/master/renderer/public/data/ru",
+    "git_url": "https://api.github.com/repos/Kvan7/Exiled-Exchange-2/git/trees/60b21b76882037a9505380d1159122b97f6aa168",
+    "download_url": null,
+    "type": "dir",
+    "_links": {
+      "self": "https://api.github.com/repos/Kvan7/Exiled-Exchange-2/contents/renderer/public/data/ru?ref=master",
+      "git": "https://api.github.com/repos/Kvan7/Exiled-Exchange-2/git/trees/60b21b76882037a9505380d1159122b97f6aa168",
+      "html": "https://github.com/Kvan7/Exiled-Exchange-2/tree/master/renderer/public/data/ru"
+    }
+  },
+  {
+    "name": "th",
+    "path": "renderer/public/data/th",
+    "sha": "3610f141f28e56e7168661b8f7edca8fda69ce79",
+    "size": 0,
+    "url": "https://api.github.com/repos/Kvan7/Exiled-Exchange-2/contents/renderer/public/data/th?ref=master",
+    "html_url": "https://github.com/Kvan7/Exiled-Exchange-2/tree/master/renderer/public/data/th",
+    "git_url": "https://api.github.com/repos/Kvan7/Exiled-Exchange-2/git/trees/3610f141f28e56e7168661b8f7edca8fda69ce79",
+    "download_url": null,
+    "type": "dir",
+    "_links": {
+      "self": "https://api.github.com/repos/Kvan7/Exiled-Exchange-2/contents/renderer/public/data/th?ref=master",
+      "git": "https://api.github.com/repos/Kvan7/Exiled-Exchange-2/git/trees/3610f141f28e56e7168661b8f7edca8fda69ce79",
+      "html": "https://github.com/Kvan7/Exiled-Exchange-2/tree/master/renderer/public/data/th"
+    }
+  }
+]
