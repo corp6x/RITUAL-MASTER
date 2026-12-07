@@ -1,3 +1,4 @@
+import { CATALOG, UNIQUE_CATEGORIES, type CatalogRow } from "./catalog";
 import { classifyRitual, priceChange, RITUAL_GOODS } from "./classify";
 import type {
   LeagueInfo,
@@ -40,7 +41,9 @@ type ScoutLog = {
 type ScoutCurrency = {
   ItemId?: number | string;
   CurrencyItemId?: number | string;
+  UniqueItemId?: number | string;
   ApiId?: string | null;
+  Name?: string | null;
   Text?: string;
   CategoryApiId?: string;
   IconUrl?: string | null;
@@ -108,6 +111,9 @@ function toQuote(raw: ScoutCurrency): RitualQuote | null {
     apiId,
     name,
     group,
+    section: "omens",
+    boss: null,
+    note: null,
     category,
     price,
     divine: null,
@@ -156,13 +162,91 @@ async function fetchRitualCategory(league: string): Promise<ScoutCurrency[]> {
     url.searchParams.set("category", "ritual");
     url.searchParams.set("page", String(page));
     url.searchParams.set("perPage", "100");
-    url.searchParams.set("dataPoints", "7");
-    url.searchParams.set("frequencyHours", "24");
+    url.searchParams.set("dataPoints", "8");
+    url.searchParams.set("frequencyHours", "6");
     const data = await scoutGet<CategoryPage>(url.toString());
     rows.push(...(data.Items ?? []));
     if (page >= (data.Pages ?? 1)) break;
   }
   return rows;
+}
+
+async function fetchUniqueCategory(league: string, category: string): Promise<ScoutCurrency[]> {
+  const rows: ScoutCurrency[] = [];
+  for (let page = 1; page <= 4; page += 1) {
+    const url = new URL(
+      `${SCOUT}/${REALM}/Leagues/${encodeURIComponent(league)}/Uniques/ByCategory`,
+    );
+    url.searchParams.set("category", category);
+    url.searchParams.set("page", String(page));
+    url.searchParams.set("perPage", "100");
+    url.searchParams.set("dataPoints", "8");
+    url.searchParams.set("frequencyHours", "6");
+    const data = await scoutGet<CategoryPage>(url.toString());
+    rows.push(...(data.Items ?? []));
+    if (page >= (data.Pages ?? 1)) break;
+  }
+  return rows;
+}
+
+function historyOf(raw: ScoutCurrency): PriceSample[] {
+  return (raw.PriceLogs ?? [])
+    .map((log) => {
+      if (!log) return null;
+      const price = num(log.Price);
+      if (price == null || !log.Time) return null;
+      return { time: cleanTime(log.Time), price, quantity: num(log.Quantity) };
+    })
+    .filter((sample): sample is PriceSample => sample != null)
+    .sort((a, b) => a.time.localeCompare(b.time));
+}
+
+function quoteFromRaw(raw: ScoutCurrency, row: CatalogRow): RitualQuote {
+  const history = historyOf(raw);
+  const price = num(raw.CurrentPrice);
+  const change = priceChange(history);
+  const name = row.section === "uniques" ? row.name : raw.Text?.trim() || row.name;
+  return {
+    id: num(raw.ItemId) ?? num(raw.UniqueItemId) ?? num(raw.CurrencyItemId) ?? 0,
+    apiId: raw.ApiId?.trim() || row.apiId || name,
+    name,
+    group: row.section === "omens" ? "consumables" : "items",
+    section: row.section,
+    boss: row.boss ?? null,
+    note: row.note ?? null,
+    category: raw.CategoryApiId?.trim() || row.uniqueCategory || "",
+    price,
+    divine: null,
+    chaos: null,
+    quantity: num(raw.CurrentQuantity),
+    icon: raw.IconUrl ?? null,
+    priced: price != null,
+    changePct: change?.pct ?? null,
+    changeHours: change?.hours ?? null,
+    history,
+  };
+}
+
+function emptyQuote(row: CatalogRow): RitualQuote {
+  return {
+    id: 0,
+    apiId: row.apiId || row.name,
+    name: row.name,
+    group: row.section === "omens" ? "consumables" : "items",
+    section: row.section,
+    boss: row.boss ?? null,
+    note: row.note ?? null,
+    category: row.uniqueCategory || "",
+    price: null,
+    divine: null,
+    chaos: null,
+    quantity: null,
+    icon: null,
+    priced: false,
+    changePct: null,
+    changeHours: null,
+    history: [],
+  };
 }
 
 async function fetchTablet(league: string, apiId: string): Promise<ScoutCurrency | null> {
@@ -199,25 +283,37 @@ export async function loadBoard(leagueName?: string): Promise<RitualBoard> {
       .map((row) => row.ApiId?.trim().toLowerCase())
       .filter((id): id is string => Boolean(id)),
   );
-  const extras = await Promise.all(
-    RITUAL_GOODS.filter((good) => !present.has(good.apiId)).map((good) =>
-      fetchTablet(league.value, good.apiId),
-    ),
+  const keyIds = CATALOG.filter((row) => row.section === "keys" && row.apiId).map(
+    (row) => row.apiId as string,
   );
+  const extras = await Promise.all(
+    [...RITUAL_GOODS.map((good) => good.apiId), ...keyIds]
+      .filter((apiId, index, all) => all.indexOf(apiId) === index && !present.has(apiId))
+      .map((apiId) => fetchTablet(league.value, apiId)),
+  );
+  const uniqueRows = (
+    await Promise.all(
+      UNIQUE_CATEGORIES.map((category) => fetchUniqueCategory(league.value, category)),
+    )
+  ).flat();
 
-  const merged = new Map<string, RitualQuote>();
-  for (const raw of [...categoryRows, ...extras]) {
+  const byApi = new Map<string, ScoutCurrency>();
+  const byName = new Map<string, ScoutCurrency>();
+  for (const raw of [...categoryRows, ...extras, ...uniqueRows]) {
     if (!raw) continue;
-    const quote = toQuote(raw);
-    if (!quote) continue;
-    const key = quote.apiId || quote.name;
-    if (!merged.has(key)) merged.set(key, quote);
+    const apiId = raw.ApiId?.trim().toLowerCase();
+    if (apiId) byApi.set(apiId, raw);
+    const name = (raw.Name || raw.Text || "").trim().toLowerCase();
+    if (name && !byName.has(name)) byName.set(name, raw);
   }
 
   const divine = league.divinePrice;
   const chaosRate = league.chaosPrice;
-  const items = [...merged.values()]
-    .map((quote) => ({
+  const items = CATALOG.map((row) => {
+    const raw =
+      (row.apiId ? byApi.get(row.apiId) : undefined) ?? byName.get(row.name.toLowerCase());
+    const quote = raw ? quoteFromRaw(raw, row) : emptyQuote(row);
+    return {
       ...quote,
       divine:
         quote.price != null && divine != null && divine > 0 ? quote.price / divine : null,
@@ -225,8 +321,8 @@ export async function loadBoard(leagueName?: string): Promise<RitualBoard> {
         quote.price != null && chaosRate != null && chaosRate > 0
           ? quote.price / chaosRate
           : null,
-    }))
-    .sort((a, b) => (b.divine ?? -1) - (a.divine ?? -1));
+    };
+  });
 
   const counts: Record<RitualGroup, number> = {
     items: 0,
