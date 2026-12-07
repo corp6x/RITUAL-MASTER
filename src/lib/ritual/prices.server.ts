@@ -309,7 +309,15 @@ export async function loadBoard(leagueName?: string): Promise<RitualBoard> {
 
   const divine = league.divinePrice;
   const chaosRate = league.chaosPrice;
-  const items = CATALOG.map((row) => {
+  const rows = [
+    ...CATALOG,
+    {
+      section: "bench" as const,
+      apiId: "omen-of-chance",
+      name: "Omen of Chance",
+    },
+  ];
+  const items = rows.map((row) => {
     const raw =
       (row.apiId ? byApi.get(row.apiId) : undefined) ?? byName.get(row.name.toLowerCase());
     const quote = raw ? quoteFromRaw(raw, row) : emptyQuote(row);

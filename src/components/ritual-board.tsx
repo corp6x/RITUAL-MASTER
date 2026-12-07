@@ -3,15 +3,17 @@ import { useNavigate } from "@tanstack/react-router";
 import { Line, LineChart, ResponsiveContainer, YAxis } from "recharts";
 import type { BoardSection } from "@/lib/ritual/catalog";
 import type { LeagueInfo, PriceSample, RitualBoard, RitualQuote } from "@/lib/ritual/types";
+import { ProfitPanel } from "@/components/profit-panel";
 import { TabletLink } from "@/components/tablet-link";
 
 const WINDOWS = [48, 24, 12, 6] as const;
 
-const SECTIONS: { id: BoardSection | "tablets"; label: string }[] = [
+const SECTIONS: { id: BoardSection | "tablets" | "profit"; label: string }[] = [
   { id: "omens", label: "Омены" },
   { id: "keys", label: "Ключи" },
   { id: "uniques", label: "Уники" },
   { id: "tablets", label: "Таблички" },
+  { id: "profit", label: "Профит" },
 ];
 
 function formatPrice(value: number | null): string {
@@ -59,7 +61,7 @@ export function RitualBoardView({
   leagues: LeagueInfo[];
 }) {
   const navigate = useNavigate();
-  const [section, setSection] = useState<BoardSection | "tablets">("omens");
+  const [section, setSection] = useState<BoardSection | "tablets" | "profit">("omens");
   const [query, setQuery] = useState("");
   const q = query.trim().toLowerCase();
   const rows = board.items.filter((item) => {
@@ -124,6 +126,8 @@ export function RitualBoardView({
 
       {section === "tablets" ? (
         <TabletLink league={board.league} />
+      ) : section === "profit" ? (
+        <ProfitPanel items={board.items} />
       ) : (
         <>
           <input

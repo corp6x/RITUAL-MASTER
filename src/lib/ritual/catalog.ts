@@ -1,4 +1,4 @@
-export const BOARD_SECTIONS = ["omens", "keys", "uniques"] as const;
+export const BOARD_SECTIONS = ["omens", "keys", "uniques", "bench"] as const;
 
 export type BoardSection = (typeof BOARD_SECTIONS)[number];
 
