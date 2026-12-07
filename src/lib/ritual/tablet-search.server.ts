@@ -1,4 +1,4 @@
-import { findTabletMod, type TabletMod } from "./tablet-mods";
+import { findTabletMod, TABLET_MODS, type TabletMod } from "./tablet-mods";
 
 const TRADE = "https://www.pathofexile.com/api/trade2";
 const UA = "OAuth ritual-ledger/1.0 (contact: ritual-ledger.local) RitualLedger";
@@ -122,7 +122,7 @@ export async function searchTablets(
   const body = {
     query: {
       status: { option: "securable" },
-      type: "Ritual Precursor Tablet",
+      type: "Ritual Tablet",
       stats: [
         {
           type: "and",
@@ -178,6 +178,97 @@ export async function searchTablets(
     }
   }
 
+  const result: TabletSearchResult = {
+    league,
+    mods: described,
+    total: searchJson.total ?? ids.length,
+    fetchedAt: new Date().toISOString(),
+    tradeUrl: tradeUrl(league, searchJson.id),
+    listings,
+    error: null,
+  };
+  cache.set(key, { at: Date.now(), value: result });
+  return result;
+}
+
+export async function searchDecodedTablets(
+  league: string,
+  filters: { id: string; min: number | null }[],
+): Promise<TabletSearchResult> {
+  const clean = filters
+    .map((row) => ({ id: row.id.trim(), min: row.min }))
+    .filter((row) => row.id.startsWith("explicit.") || row.id.startsWith("implicit."))
+    .slice(0, MAX_MODS);
+  if (clean.length === 0) {
+    throw new Error("В ссылке нет модификаторов");
+  }
+  const described = clean.map((row) => {
+    const known = TABLET_MODS.find((mod) => mod.stat === row.id);
+    return {
+      id: row.id,
+      label: known?.label ?? row.id,
+      min: row.min,
+      text: known?.text ?? row.id,
+    };
+  });
+  const key = `${league}|link|${clean.map((row) => `${row.id}:${row.min ?? ""}`).join(",")}`;
+  const hit = cache.get(key);
+  if (hit && Date.now() - hit.at < CACHE_MS) return hit.value;
+
+  const body = {
+    query: {
+      status: { option: "securable" },
+      type: "Ritual Tablet",
+      stats: [
+        {
+          type: "and",
+          filters: clean.map((row) => ({
+            id: row.id,
+            disabled: false,
+            ...(row.min != null ? { value: { min: row.min } } : {}),
+          })),
+        },
+      ],
+    },
+    sort: { price: "asc" },
+  };
+
+  const searchResponse = await trade(`${TRADE}/search/poe2/${encodeURIComponent(league)}`, {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify(body),
+  });
+  const searchJson = (await searchResponse.json().catch(() => ({}))) as SearchResponse;
+  if (!searchResponse.ok) {
+    const message =
+      searchResponse.status === 403
+        ? "Торговый сайт отклонил запрос с этого сервера."
+        : searchResponse.status === 429
+          ? "Лимит торгового сайта. Подожди минуту и повтори."
+          : (searchJson.error?.message ?? `Торговый сайт ответил ${searchResponse.status}`);
+    const failed: TabletSearchResult = {
+      league,
+      mods: described,
+      total: 0,
+      fetchedAt: new Date().toISOString(),
+      tradeUrl: null,
+      listings: [],
+      error: message,
+    };
+    cache.set(key, { at: Date.now(), value: failed });
+    return failed;
+  }
+  const ids = (searchJson.result ?? []).slice(0, MAX_LISTINGS);
+  let listings: TabletListing[] = [];
+  if (ids.length && searchJson.id) {
+    const fetchResponse = await trade(
+      `${TRADE}/fetch/${ids.join(",")}?query=${encodeURIComponent(searchJson.id)}`,
+    );
+    if (fetchResponse.ok) {
+      const fetched = (await fetchResponse.json()) as FetchResponse;
+      listings = (fetched.result ?? []).map(toListing);
+    }
+  }
   const result: TabletSearchResult = {
     league,
     mods: described,

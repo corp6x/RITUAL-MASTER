@@ -36,6 +36,5 @@ export const Route = createFileRoute("/")({
 
 function Home() {
   const { board, leagues } = Route.useLoaderData();
-  const { q } = Route.useSearch();
-  return <RitualBoardView board={board} leagues={leagues} query={q} />;
+  return <RitualBoardView board={board} leagues={leagues} />;
 }

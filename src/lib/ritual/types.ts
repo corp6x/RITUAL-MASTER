@@ -13,6 +13,10 @@ export type RitualQuote = {
   apiId: string;
   name: string;
   group: RitualGroup;
+  /** Board section. Omens, access keys, or boss uniques. */
+  section: "omens" | "keys" | "uniques";
+  boss: string | null;
+  note: string | null;
   category: string;
   price: number | null;
   divine: number | null;
