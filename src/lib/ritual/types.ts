@@ -14,7 +14,7 @@ export type RitualQuote = {
   name: string;
   group: RitualGroup;
   /** Board section. Omens, access keys, or boss uniques. */
-  section: "omens" | "keys" | "uniques";
+  section: "omens" | "keys" | "uniques" | "bench";
   boss: string | null;
   note: string | null;
   category: string;
